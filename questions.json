@@ -1,0 +1,122 @@
+[
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconsole.log(typeof null);\n```",
+    "options": ["\"null\"", "\"undefined\"", "\"object\"", "\"boolean\""],
+    "answer": 2,
+    "explanation": "זהו באג היסטורי ב-JavaScript. typeof null מחזיר \"object\" למרות ש-null הוא לא אובייקט."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconsole.log(0.1 + 0.2 === 0.3);\n```",
+    "options": ["true", "false", "undefined", "NaN"],
+    "answer": 1,
+    "explanation": "בגלל floating point precision, התוצאה של 0.1 + 0.2 היא 0.30000000000000004 ולכן ההשוואה מחזירה false."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\nprint(bool(\"\"))\n```",
+    "options": ["True", "False", "None", "Error"],
+    "answer": 1,
+    "explanation": "מחרוזת ריקה ב-Python נחשבת ל-falsy value ולכן bool(\"\") מחזיר False."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nlet a = [1, 2, 3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);\n```",
+    "options": ["3", "4", "undefined", "Error"],
+    "answer": 1,
+    "explanation": "מערכים ב-JavaScript מועברים by reference. כש-b מצביע על אותו מערך כמו a, שינוי ב-b משפיע גם על a."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\nprint([1, 2, 3] + [4, 5, 6])\n```",
+    "options": ["[5, 7, 9]", "[1, 2, 3, 4, 5, 6]", "Error", "[[1,2,3],[4,5,6]]"],
+    "answer": 1,
+    "explanation": "אופרטור + על רשימות ב-Python מבצע שרשור (concatenation) ולא חיבור מתמטי."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconsole.log(\"5\" - 3);\n```",
+    "options": ["\"53\"", "\"2\"", "2", "NaN"],
+    "answer": 2,
+    "explanation": "אופרטור המינוס (-) ממיר את המחרוזת \"5\" למספר באופן אוטומטי, ולכן התוצאה היא 2 (מספר)."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconsole.log(\"5\" + 3);\n```",
+    "options": ["8", "\"53\"", "\"8\"", "NaN"],
+    "answer": 1,
+    "explanation": "אופרטור + עם מחרוזת מבצע שרשור. \"5\" + 3 הופך את 3 למחרוזת ומשרשר: \"53\"."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\nx = [1, 2, 3]\nprint(x[-1])\n```",
+    "options": ["1", "3", "Error", "-1"],
+    "answer": 1,
+    "explanation": "אינדקס שלילי ב-Python ניגש לאלמנטים מהסוף. x[-1] מחזיר את האלמנט האחרון: 3."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nlet x = 1;\nfunction foo() {\n  console.log(x);\n  let x = 2;\n}\nfoo();\n```",
+    "options": ["1", "2", "undefined", "ReferenceError"],
+    "answer": 3,
+    "explanation": "בגלל Temporal Dead Zone (TDZ), משתנה שהוגדר עם let לא נגיש לפני ההגדרה, גם אם יש משתנה גלובלי עם אותו שם."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\ndef foo(a=[]):\n    a.append(1)\n    return a\n\nprint(foo())\nprint(foo())\n```",
+    "options": ["[1]\\n[1]", "[1]\\n[1, 1]", "Error", "[1]\\n[]"],
+    "answer": 1,
+    "explanation": "ב-Python, ערכי ברירת מחדל של פונקציות נוצרים פעם אחת. הרשימה משותפת בין כל הקריאות, ולכן בקריאה השנייה היא כבר מכילה 1."
+  },
+  {
+    "question": "מה עושה הקוד הבא?\n\n```javascript\nconst arr = [3, 1, 4, 1, 5];\nconst result = arr.filter(x => x > 2);\n```",
+    "options": ["מסיר אלמנטים מהמערך המקורי", "יוצר מערך חדש עם [3, 4, 5]", "יוצר מערך חדש עם [1, 1]", "ממיין את המערך"],
+    "answer": 1,
+    "explanation": "filter יוצר מערך חדש שמכיל רק אלמנטים שעבורם הפונקציה מחזירה true. במקרה זה: [3, 4, 5]."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconsole.log([] == ![]);\n```",
+    "options": ["true", "false", "TypeError", "undefined"],
+    "answer": 0,
+    "explanation": "![] מתרגם ל-false. בהשוואה == מתבצעת המרת טיפוסים: [] הופך ל-0 ו-false הופך ל-0, ולכן 0 == 0 הוא true."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\nprint(\"hello\"[1:4])\n```",
+    "options": ["\"hell\"", "\"ell\"", "\"ello\"", "\"hel\""],
+    "answer": 1,
+    "explanation": "slice ב-Python כולל את האינדקס ההתחלתי (1) ולא כולל את הסופי (4). אינדקס 1 עד 3: \"ell\"."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconst obj = {a: 1, b: 2, a: 3};\nconsole.log(obj.a);\n```",
+    "options": ["1", "3", "Error", "undefined"],
+    "answer": 1,
+    "explanation": "כשיש מפתחות כפולים באובייקט, הערך האחרון דורס את הקודמים. לכן obj.a שווה 3."
+  },
+  {
+    "question": "מה ההבדל בין == ל-=== ב-JavaScript?",
+    "options": ["אין הבדל", "=== משווה גם טיפוסים, == לא", "== מהיר יותר", "=== עובד רק עם מספרים"],
+    "answer": 1,
+    "explanation": "== מבצע המרת טיפוסים (type coercion) לפני ההשוואה, בעוד === דורש שגם הערך וגם הטיפוס יהיו זהים."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\nprint(type(lambda x: x))\n```",
+    "options": ["<class 'lambda'>", "<class 'function'>", "<class 'method'>", "Error"],
+    "answer": 1,
+    "explanation": "פונקציות lambda ב-Python הן עדיין אובייקטים מסוג function. אין טיפוס נפרד ל-lambda."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 100);\n}\n```",
+    "options": ["0, 1, 2", "3, 3, 3", "undefined, undefined, undefined", "Error"],
+    "answer": 1,
+    "explanation": "var לא יוצר scope חדש בלולאה. כשה-setTimeout רץ, הלולאה כבר הסתיימה ו-i שווה 3. שימוש ב-let היה פותר את הבעיה."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\nprint({1, 2, 3} & {2, 3, 4})\n```",
+    "options": ["{1, 2, 3, 4}", "{2, 3}", "Error", "True"],
+    "answer": 1,
+    "explanation": "האופרטור & על sets ב-Python מבצע intersection (חיתוך) - מחזיר רק אלמנטים שנמצאים בשני הסטים."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```javascript\nconsole.log(NaN === NaN);\n```",
+    "options": ["true", "false", "NaN", "Error"],
+    "answer": 1,
+    "explanation": "NaN הוא הערך היחיד ב-JavaScript שלא שווה לעצמו. כדי לבדוק NaN יש להשתמש ב-Number.isNaN()."
+  },
+  {
+    "question": "מה תהיה התוצאה של הקוד הבא?\n\n```python\na = (1)\nb = (1,)\nprint(type(a), type(b))\n```",
+    "options": ["tuple tuple", "int tuple", "int int", "tuple int"],
+    "answer": 1,
+    "explanation": "(1) הוא פשוט סוגריים סביב מספר - int. כדי ליצור tuple עם אלמנט אחד צריך פסיק: (1,)."
+  }
+]

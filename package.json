@@ -1,0 +1,12 @@
+{
+  "name": "telegram-code-quiz-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot that quizzes you on programming questions",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
