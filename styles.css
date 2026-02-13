@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4a90d9;
+    --primary-dark: #357abd;
+    --danger: #e74c3c;
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #7f8c8d;
+    --border: #e1e8ed;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --hour-height: 60px;
+    --schedule-start-hour: 7;
+    --schedule-end-hour: 22;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.nav-btn.active {
+    background: white;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Sections */
+.section {
+    display: none;
+    padding: 1.5rem;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: #ccd5db;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+/* Schedule */
+.schedule-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.schedule-toolbar .hint {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.schedule-container {
+    display: grid;
+    grid-template-columns: 60px repeat(7, 1fr);
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    min-height: 600px;
+}
+
+.time-column {
+    background: #f8f9fa;
+    border-left: 1px solid var(--border);
+}
+
+.day-header {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    background: #f0f3f6;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.time-slot-label {
+    height: var(--hour-height);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    padding-top: 2px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.day-column {
+    border-left: 1px solid var(--border);
+    position: relative;
+}
+
+.day-column:last-child {
+    border-left: none;
+}
+
+.hour-slot {
+    height: var(--hour-height);
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+}
+
+.hour-slot:hover {
+    background: rgba(74, 144, 217, 0.03);
+}
+
+.hour-slot::after {
+    content: '';
+    position: absolute;
+    bottom: calc(var(--hour-height) / 2);
+    right: 0;
+    left: 0;
+    border-bottom: 1px dashed #f0f0f0;
+}
+
+.day-events-area {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    left: 0;
+    bottom: 0;
+}
+
+/* Events */
+.event-block {
+    position: absolute;
+    right: 3px;
+    left: 3px;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    color: white;
+    cursor: grab;
+    overflow: hidden;
+    z-index: 2;
+    transition: box-shadow 0.2s, transform 0.1s;
+    border-right: 4px solid rgba(0, 0, 0, 0.2);
+    line-height: 1.3;
+}
+
+.event-block:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    z-index: 3;
+}
+
+.event-block.dragging {
+    opacity: 0.7;
+    cursor: grabbing;
+    z-index: 10;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.event-block .event-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.event-block .event-time {
+    font-size: 0.7rem;
+    opacity: 0.9;
+}
+
+.drop-indicator {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--primary);
+    z-index: 5;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+/* Roles Section */
+.roles-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    padding-left: 2.5rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    direction: rtl;
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-container label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.filter-container select {
+    padding: 0.5rem;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    direction: rtl;
+}
+
+.filter-container select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Role Cards */
+.roles-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.role-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border-right: 5px solid;
+    position: relative;
+}
+
+.role-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.role-card .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.role-card .role-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.role-card .role-position {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.role-card .role-contact {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.role-card .role-contact div {
+    margin-bottom: 0.25rem;
+}
+
+.importance-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    direction: rtl;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+    font-size: 1.25rem;
+}
+
+.modal-header .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+    padding: 0 0.25rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-group input[type="range"] {
+    padding: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.form-group input[type="color"] {
+    height: 40px;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Importance colors */
+.importance-1 { background-color: #95a5a6; }
+.importance-2 { background-color: #7f8c8d; }
+.importance-3 { background-color: #27ae60; }
+.importance-4 { background-color: #2ecc71; }
+.importance-5 { background-color: #f39c12; }
+.importance-6 { background-color: #e67e22; }
+.importance-7 { background-color: #e74c3c; }
+.importance-8 { background-color: #c0392b; }
+.importance-9 { background-color: #8e44ad; }
+.importance-10 { background-color: #6c3483; }
+
+.importance-border-1 { border-color: #95a5a6; }
+.importance-border-2 { border-color: #7f8c8d; }
+.importance-border-3 { border-color: #27ae60; }
+.importance-border-4 { border-color: #2ecc71; }
+.importance-border-5 { border-color: #f39c12; }
+.importance-border-6 { border-color: #e67e22; }
+.importance-border-7 { border-color: #e74c3c; }
+.importance-border-8 { border-color: #c0392b; }
+.importance-border-9 { border-color: #8e44ad; }
+.importance-border-10 { border-color: #6c3483; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+    }
+
+    .section {
+        padding: 1rem;
+    }
+
+    .schedule-container {
+        font-size: 0.85rem;
+        overflow-x: auto;
+    }
+
+    .roles-list {
+        grid-template-columns: 1fr;
+    }
+
+    .roles-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+}
